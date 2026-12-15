@@ -30,17 +30,34 @@ Use the Task tool with these specialized subagents for appropriate tasks:
 - **Backend**: Python FastAPI (port 8001)
 - **Data**: JSON files in `server/data/` loaded via `server/mock_data.py`
 
-## Quick Start
+## Commands
 
 ```bash
-# Backend
-cd server
-uv run python main.py
+# Run both (macOS/Linux only; scripts/*.sh don't work on Windows)
+./scripts/start.sh        # backend :8001, frontend :3000 (logs in /tmp/inventory-*.log); ./scripts/stop.sh to stop
 
-# Frontend
-cd client
+# Backend (from server/) - uv is the documented path
+uv venv && uv sync && uv run python main.py
+# No uv? pip works: python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt && .venv/Scripts/python main.py
+
+# Frontend (from client/); requires Node ^20.19 or >=22.12 (Vite 8)
 npm install && npm run dev
+npm run build             # outputs client/dist/; there is no lint step and no frontend test runner
+
+# Backend tests (run from tests/, not server/; pytest.ini sets testpaths=backend)
+cd tests && uv run pytest backend/ -v
+cd tests && uv run pytest backend/test_inventory.py::TestName::test_name -v   # single test
 ```
+
+Test deps (pytest, httpx, pytest-cov, ...) live in `server/pyproject.toml` dev-dependencies, not `requirements.txt`, so a pip-only install needs them added manually.
+
+## Architecture
+
+- **Backend is two files.** `server/main.py` holds all routes, Pydantic models and the shared `filter_by_month` / `apply_filters` helpers. `server/mock_data.py` loads every `server/data/*.json` file once at import time into module-level lists, so edits to JSON need a server restart and nothing persists. `generate_data.py` regenerates the JSON.
+- **Models gate the data.** Endpoints use `response_model`, so a JSON field that doesn't match its Pydantic model fails at response time, not at load time.
+- **Frontend state is shared via composables, not a store.** `client/src/composables/useFilters.js` (module-level refs for the 4 global filters), `useAuth.js` and `useI18n.js` (strings in `client/src/locales/en.js` and `ja.js`; add keys to both). Views in `client/src/views/` read the filters and call `client/src/api.js`, the only place that talks to `http://localhost:8001`.
+- **Vue files use the Options-API-wrapped `setup()` form** (`export default { setup() {...} }`), not `<script setup>`.
+- **Claude tooling lives in `.claude/`** (agents, slash commands such as `/start`, `/stop`, `/test`, the `backend-api-test` skill, a post-tool-use hook). `.mcp.json` needs `GITHUB_PERSONAL_ACCESS_TOKEN` in the environment for the GitHub MCP server.
 
 ## Key Patterns
 
