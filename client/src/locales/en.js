@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -101,8 +102,36 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and restock items with rising demand',
+    budget: 'Available Budget',
+    recommended: 'Recommended Items',
+    sku: 'SKU',
+    item: 'Item',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost',
+    lineTotal: 'Line Total',
+    leadTime: 'Lead Time',
+    days: '{count} days',
+    supplier: 'Supplier',
+    orderTotal: 'Order Total',
+    remaining: 'Remaining Budget',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    noRecommendations: 'No items fit this budget. Increase the budget to see recommendations.',
+    success: 'Order {number} submitted. Expected delivery {date}.',
+    viewOrders: 'View in Orders'
+  },
+
   // Orders
   orders: {
+    submittedOrders: 'Submitted Orders',
+    noSubmittedOrders: 'No restocking orders submitted yet',
+    leadTime: 'Lead Time',
+    leadTimeDays: '{count} days',
+    submitted: 'Submitted',
     title: 'Orders',
     description: 'View and manage customer orders',
     allOrders: 'All Orders',
@@ -324,5 +353,32 @@ export default {
     filter: 'Filter',
     export: 'Export',
     items: 'items'
+  },
+
+  // Purchase Order Modal
+  purchaseOrder: {
+    createTitle: 'Create Purchase Order',
+    viewTitle: 'Purchase Order Details',
+    item: 'Item',
+    supplierName: 'Supplier Name',
+    quantity: 'Quantity',
+    unitCost: 'Unit Cost',
+    expectedDelivery: 'Expected Delivery Date',
+    notes: 'Notes',
+    totalCost: 'Total Cost',
+    poNumber: 'PO Number',
+    status: 'Status',
+    createdDate: 'Created Date',
+    submit: 'Create Purchase Order',
+    submitting: 'Creating...',
+    loading: 'Loading purchase order...',
+    loadFailed: 'Failed to load purchase order',
+    notFound: 'No purchase order exists for this item',
+    createFailed: 'Failed to create purchase order',
+    supplierRequired: 'Supplier name is required',
+    quantityInvalid: 'Quantity must be a whole number greater than 0',
+    unitCostInvalid: 'Unit cost must be greater than 0',
+    dateRequired: 'Expected delivery date is required',
+    dateInvalid: 'Expected delivery date is not a valid date'
   }
 }
