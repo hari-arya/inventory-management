@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -102,7 +103,34 @@ export default {
   },
 
   // Orders
+  restocking: {
+    title: '補充発注',
+    description: '予算を設定し、需要が増加している品目を補充します',
+    budget: '利用可能予算',
+    recommended: '推奨品目',
+    sku: 'SKU',
+    item: '品目',
+    quantity: '数量',
+    unitCost: '単価',
+    lineTotal: '小計',
+    leadTime: 'リードタイム',
+    days: '{count}日',
+    supplier: '仕入先',
+    orderTotal: '注文合計',
+    remaining: '残り予算',
+    placeOrder: '発注する',
+    placing: '発注中...',
+    noRecommendations: 'この予算に収まる品目がありません。予算を増やしてください。',
+    success: '注文 {number} を送信しました。納品予定日: {date}',
+    viewOrders: '注文で確認'
+  },
+
   orders: {
+    submittedOrders: '送信済み注文',
+    noSubmittedOrders: '送信済みの補充注文はまだありません',
+    leadTime: 'リードタイム',
+    leadTimeDays: '{count}日',
+    submitted: '送信済み',
     title: '注文',
     description: '顧客注文の表示と管理',
     allOrders: 'すべての注文',
@@ -324,6 +352,33 @@ export default {
     filter: 'フィルター',
     export: 'エクスポート',
     items: '件'
+  },
+
+  // Purchase Order Modal
+  purchaseOrder: {
+    createTitle: '発注書を作成',
+    viewTitle: '発注書の詳細',
+    item: '品目',
+    supplierName: '仕入先名',
+    quantity: '数量',
+    unitCost: '単価',
+    expectedDelivery: '納品予定日',
+    notes: '備考',
+    totalCost: '合計金額',
+    poNumber: '発注番号',
+    status: 'ステータス',
+    createdDate: '作成日',
+    submit: '発注書を作成',
+    submitting: '作成中...',
+    loading: '発注書を読み込み中...',
+    loadFailed: '発注書の読み込みに失敗しました',
+    notFound: 'この品目の発注書はありません',
+    createFailed: '発注書の作成に失敗しました',
+    supplierRequired: '仕入先名は必須です',
+    quantityInvalid: '数量は1以上の整数で入力してください',
+    unitCostInvalid: '単価は0より大きい値で入力してください',
+    dateRequired: '納品予定日は必須です',
+    dateInvalid: '納品予定日が無効な日付です'
   },
 
   // Product Names
